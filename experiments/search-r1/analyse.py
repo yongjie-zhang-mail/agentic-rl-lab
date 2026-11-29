@@ -11,8 +11,8 @@ The Zhihu checkpoint figure is written to
 Base-vs-Step-20 figure is written to
 ``experiments/search-r1/images/deepseek_checkpoint_em_format.png``. Each metric is read
 from the final ``type=summary`` record of the corresponding evaluation JSONL.
-The official Search API Base-vs-Step-30 figure is written to
-``experiments/search-r1/images/deepseek_api_base_vs_step30.png``.
+The official Search API Base-vs-Step-20 figure is written to
+``experiments/search-r1/images/deepseek_api_base_vs_step20.png``.
 """
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_RESULT_DIR = SCRIPT_DIR / "eval_result"
 DEFAULT_OUTPUT = DEFAULT_RESULT_DIR / "checkpoint_em_format.png"
 DEFAULT_DEEPSEEK_OUTPUT = SCRIPT_DIR / "images" / "deepseek_checkpoint_em_format.png"
-DEFAULT_DEEPSEEK_API_OUTPUT = SCRIPT_DIR / "images" / "deepseek_api_base_vs_step30.png"
+DEFAULT_DEEPSEEK_API_OUTPUT = SCRIPT_DIR / "images" / "deepseek_api_base_vs_step20.png"
 
 ZHIHU_CHECKPOINTS = (
     ("Base", "eval_results.jsonl"),
@@ -45,8 +45,8 @@ DEEPSEEK_CHECKPOINTS = (
     ("Step 20", "eval_results_rl_step_20_deepseek_search.jsonl"),
 )
 DEEPSEEK_API_CHECKPOINTS = (
-    ("Base", "eval_results_base.jsonl"),
-    ("Step 30", "eval_results_rl_step_30.jsonl"),
+    ("Base", "eval_results_base_deepseek_api.jsonl"),
+    ("Step 20", "eval_results_rl_step_20_deepseek_api.jsonl"),
 )
 
 
@@ -482,7 +482,7 @@ def main() -> None:
         )
         figure = make_deepseek_figure(
             labels, macro_em, format_rate,
-            y_limits=((0.38, 0.46), (0.80, 0.96)),
+            y_limits=((0.38, 0.46), (0.80, 0.90)),
         )
         output = args.output or DEFAULT_DEEPSEEK_API_OUTPUT
     else:
